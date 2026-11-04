@@ -1,0 +1,47 @@
+services:
+  docker:
+    image: docker:dind
+    container_name: inklore-dind
+    privileged: true
+    restart: unless-stopped
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    volumes:
+      - jenkins-docker-certs:/certs/client
+      - jenkins-docker-storage:/var/lib/docker
+    networks:
+      - jenkins-net
+    ports:
+      - "127.0.0.1:3000:3000"
+    expose:
+      - "2376"
+
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: inklore-jenkins:lts-jdk21
+    container_name: inklore-jenkins
+    restart: unless-stopped
+    depends_on:
+      - docker
+    environment:
+      DOCKER_HOST: tcp://docker:2376
+      DOCKER_CERT_PATH: /certs/client
+      DOCKER_TLS_VERIFY: 1
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - jenkins-docker-certs:/certs/client:ro
+    networks:
+      - jenkins-net
+
+networks:
+  jenkins-net:
+    driver: bridge
+
+volumes:
+  jenkins-home:
+  jenkins-docker-certs:
+  jenkins-docker-storage:

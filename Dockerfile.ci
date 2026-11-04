@@ -1,0 +1,19 @@
+# Dedicated CI Validation Dockerfile
+FROM node:24-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache libc6-compat
+
+# 1. Install dependencies deterministically
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# 2. Copy source code
+COPY . .
+
+# 3. Execute quality gates: lint, type-check, and automated test suite
+# Any failure immediately halts the image build with a non-zero exit code
+RUN npm run lint && \
+    npx tsc --noEmit && \
+    npm test
