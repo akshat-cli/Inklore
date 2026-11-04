@@ -203,12 +203,37 @@ pipeline {
             echo "  Application is running at: http://localhost:${APP_PORT}"
             echo "  Image tag: ${IMAGE_TAG}"
             echo "================================================================"
+            emailext(
+                to: 'akshatkumar.eng@gmail.com',
+                subject: "[SUCCESS] INKLORE - Build #${env.BUILD_NUMBER}",
+                body: """Project name: INKLORE
+Build number: ${env.BUILD_NUMBER}
+Build result: SUCCESS
+Git branch: devops-cicd
+Build URL: ${env.BUILD_URL}
+Application URL: http://localhost:3000
+
+INKLORE was successfully built, tested and deployed."""
+            )
         }
         failure {
             echo "================================================================"
             echo "  BUILD OR DEPLOYMENT FAILED!"
             echo "  Please check the stage logs above for failure details."
             echo "================================================================"
+            emailext(
+                to: 'akshatkumar.eng@gmail.com',
+                subject: "[FAILURE] INKLORE - Build #${env.BUILD_NUMBER}",
+                body: """Project name: INKLORE
+Build number: ${env.BUILD_NUMBER}
+Build result: FAILURE
+Git branch: devops-cicd
+Build URL: ${env.BUILD_URL}
+Application URL: http://localhost:3000
+
+The pipeline failed. Please check the Jenkins build logs for details:
+${env.BUILD_URL}console"""
+            )
         }
     }
 }
