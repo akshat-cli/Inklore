@@ -186,3 +186,14 @@ node --env-file=.env.local scripts/provision-admin.mjs curator@inklore.com
 For grading and review:
 - **Role Switcher:** Click the account icon in the navigation bar to toggle between **Reader View** (`reader@inklore.com`) and **Admin View** (`admin@inklore.com`).
 - **Explainable Code:** Business logic is clearly partitioned into `src/lib/recommendations/engine.ts`, `src/app/api/checkout/route.ts`, and `src/context/`.
+
+---
+
+## 8. DevOps CI/CD Pipeline
+
+INKLORE incorporates an automated continuous integration and continuous deployment (CI/CD) pipeline:
+- **Source Control Management:** GitHub repository (`devops-cicd` branch).
+- **Automation Controller:** Jenkins running in Docker Desktop with Docker-in-Docker (DinD).
+- **Quality Gates (CI):** Automated linting (`next lint`), strict TypeScript verification (`tsc --noEmit`), and 23 unit/integration tests (`vitest run`).
+- **Containerization & Deployment (CD):** Multi-stage production Docker image (`node:24-alpine` standalone) with automated health probes and rollback safety.
+- **SCM Polling:** Automatic change detection and build triggering every two minutes.
