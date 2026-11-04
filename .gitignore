@@ -1,0 +1,38 @@
+
+@'
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Local agent skills
+.agent/
+.impeccable/
+
+# Build and test artifacts
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding utf8 .gitignore
+
+scripts/setup-admin-user.mjs
