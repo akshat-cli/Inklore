@@ -197,3 +197,5 @@ INKLORE incorporates an automated continuous integration and continuous deployme
 - **Quality Gates (CI):** Automated linting (`next lint`), strict TypeScript verification (`tsc --noEmit`), and 23 unit/integration tests (`vitest run`).
 - **Containerization & Deployment (CD):** Multi-stage production Docker image (`node:24-alpine` standalone) with automated health probes and rollback safety.
 - **SCM Polling:** Automatic change detection and build triggering every two minutes.
+
+devops ci cd
